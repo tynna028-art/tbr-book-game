@@ -1,0 +1,196 @@
+<!DOCTYPE html>  <html lang="es">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Mi Club Literario - TBR</title>  
+  <style>  
+    :root {  
+      --bg: #fdf8fa;  
+      --card: #ffffff;  
+      --pink: #fce7f0;  
+      --pink-dark: #d9779b;  
+      --purple: #f3e8ff;  
+      --blue: #e0f2fe;  
+      --text: #332c30;  
+      --muted: #7a6e74;  
+    }  
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }  
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; display: flex; justify-content: center; }  
+    .app { width: 100%; max-width: 440px; }  
+    .card { background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #f5e6ec; }  
+    h2, h3 { margin: 0 0 8px 0; }  
+    p { margin: 0 0 14px 0; color: var(--muted); font-size: 14px; line-height: 1.4; }  
+    select, textarea { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #e5d5dc; font-size: 15px; margin-bottom: 12px; background: #fff; }  
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }  
+    .stat-box { padding: 14px 8px; border-radius: 16px; }  
+    .stat-box b { display: block; font-size: 22px; margin-bottom: 4px; color: var(--pink-dark); }  
+    .stat-box span { font-size: 12px; color: var(--muted); }  
+    .nav { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 4px; }  
+    .nav button { flex: 1; padding: 10px 8px; border: none; border-radius: 20px; background: #f3e9ed; color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; }  
+    .nav button.active { background: var(--text); color: #fff; }  
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 25px; background: var(--text); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; }  
+    .btn-soft { background: #f3e9ed; color: var(--text); }  
+    .envelopes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }  
+    .env { padding: 20px 12px; border-radius: 18px; text-align: center; cursor: pointer; border: 1px solid #f0dfe6; transition: transform 0.1s; }  
+    .env:active { transform: scale(0.97); }  
+    .env b { display: block; margin-top: 6px; font-size: 15px; }  
+    .env span { font-size: 12px; color: var(--muted); }  
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f5e6ec; font-size: 14px; }  
+    .list-item:last-child { border: none; }  
+    .badge { padding: 6px 10px; border-radius: 12px; font-size: 12px; border: none; cursor: pointer; font-weight: 600; }  
+    .result-box { background: var(--pink); padding: 14px; border-radius: 14px; margin-top: 12px; font-weight: 600; text-align: center; display: none; }  
+    .section { display: none; }  
+    .section.active { display: block; }  
+    .footer { text-align: center; font-style: italic; color: var(--muted); font-size: 13px; margin: 20px 0; }  
+  </style>  
+</head>  
+<body>  
+<div class="app">  
+  <div class="card">  
+    <h3>Mi mes lector</h3>  
+    <select id="monthSelect" onchange="renderAll()">  
+      <option value="Enero 2027">Enero 2027</option>  
+      <option value="Febrero 2027">Febrero 2027</option>  
+      <option value="Marzo 2027">Marzo 2027</option>  
+      <option value="Abril 2027">Abril 2027</option>  
+    </select>  
+    <div class="stats">  
+      <div class="stat-box" style="background: var(--pink);"><b id="statLib">0</b><span>Libros</span></div>  
+      <div class="stat-box" style="background: var(--purple);"><b id="statTbr">0</b><span>En mi TBR</span></div>  
+      <div class="stat-box" style="background: var(--blue);"><b id="statDone">0</b><span>Completados</span></div>  
+    </div>  
+  </div>    <div class="nav">  
+    <button class="active" onclick="showTab('inicio', this)">Inicio</button>  
+    <button onclick="showTab('biblioteca', this)">Biblioteca</button>  
+    <button onclick="showTab('sobres', this)">Sobres</button>  
+    <button onclick="showTab('retos', this)">Retos</button>  
+    <button onclick="showTab('mitbr', this)">Mi TBR</button>  
+  </div>    <div id="inicio" class="section active">  
+    <h2 style="color: var(--pink-dark);">¡Comencemos la aventura! ✨</h2>  
+    <p>Elige qué quieres hacer hoy en tu club literario.</p>  
+    <div class="card">  
+      <h3>🎀 Sobres misteriosos</h3>  
+      <p>Descubre tu misión secreta del mes y elige un libro al azar.</p>  
+      <button class="btn" onclick="goTab('sobres')">Elegir un sobre</button>  
+    </div>  
+    <div class="card">  
+      <h3>🌷 Prompt de portada</h3>  
+      <p>Deja que una característica visual decida tu lectura.</p>  
+      <button class="btn" onclick="goTab('retos')">Sorpréndeme</button>  
+    </div>  
+    <div class="card">  
+      <h3>🧁 Reto de lectura</h3>  
+      <p>Consigue una misión para tu próxima sesión.</p>  
+      <button class="btn" onclick="goTab('retos')">Dame un reto</button>  
+    </div>  
+  </div>    <div id="biblioteca" class="section">  
+    <h2 style="color: var(--pink-dark);">Mi biblioteca ♡</h2>  
+    <p>Añade tus libros pendientes para utilizarlos en los juegos.</p>  
+    <div class="card">  
+      <h3>Agregar libros</h3>  
+      <textarea id="bookInput" rows="4" placeholder="Escribe un libro por línea...&#10;Ejemplo:&#10;La chica que se entregó al mar&#10;Trenza del mar esmeralda"></textarea>  
+      <button class="btn btn-soft" onclick="addBooks()">+ Agregar a mi biblioteca</button>  
+    </div>  
+    <div class="card" id="libraryList"></div>  
+  </div>    <div id="sobres" class="section">  
+    <h2 style="color: var(--pink-dark);">Sobres misteriosos 💌</h2>  
+    <p>Toca un sobre para sacar un libro al azar de tu biblioteca y enviarlo a tu TBR del mes.</p>  
+    <div class="envelopes">  
+      <div class="env" style="background:#ffe4ef" onclick="openEnv('Sobre rosa')">✉️<b>Sobre rosa</b><span>Toca para abrir</span></div>  
+      <div class="env" style="background:#f3e8ff" onclick="openEnv('Sobre lila')">✉️<b>Sobre lila</b><span>Toca para abrir</span></div>  
+      <div class="env" style="background:#fef9c3" onclick="openEnv('Sobre amarillo')">✉️<b>Sobre amarillo</b><span>Toca para abrir</span></div>  
+      <div class="env" style="background:#e0f2fe" onclick="openEnv('Sobre celeste')">✉️<b>Sobre celeste</b><span>Toca para abrir</span></div>  
+      <div class="env" style="background:#dcfce7" onclick="openEnv('Sobre verde')">✉️<b>Sobre verde</b><span>Toca para abrir</span></div>  
+      <div class="env" style="background:#ffedd5" onclick="openEnv('Sobre durazno')">✉️<b>Sobre durazno</b><span>Toca para abrir</span></div>  
+    </div>  
+    <div id="envResult" class="result-box"></div>  
+  </div>    <div id="retos" class="section">  
+    <h2 style="color: var(--pink-dark);">Centro de desafíos ✨</h2>  
+    <div class="card">  
+      <h3>🎲 Reto de lectura</h3>  
+      <p>¿Qué misión te tocará cumplir?</p>  
+      <button class="btn" onclick="genRandom('reto')">Generar reto aleatorio</button>  
+      <div id="resReto" class="result-box"></div>  
+    </div>  
+    <div class="card">  
+      <h3>🖼️ Prompt de portada</h3>  
+      <p>Busca en tu biblioteca el libro que cumpla la consigna visual.</p>  
+      <button class="btn btn-soft" onclick="genRandom('prompt')">¡Dame un prompt!</button>  
+      <div id="resPrompt" class="result-box"></div>  
+    </div>  
+    <div class="card">  
+      <h3>🙈 Castigo divertido</h3>  
+      <p>Para cuando no cumplas un desafío. ¡Solo diversión!</p>  
+      <button class="btn btn-soft" onclick="genRandom('castigo')">Revelar castigo</button>  
+      <div id="resCastigo" class="result-box"></div>  
+    </div>  
+  </div>    <div id="mitbr" class="section">  
+    <h2 style="color: var(--pink-dark);" id="tbrTitle">Mi TBR 🌸</h2>  
+    <p>Aquí están tus libros seleccionados para el mes.</p>  
+    <div class="card" id="tbrList"></div>  
+  </div>    <div class="footer">Made of books, dreams & a little bit of magic ♡</div>  
+</div>  <script>  
+  let data = JSON.parse(localStorage.getItem('clubLiterario')) || { library: [], tbr: {} };  
+  
+  const retos = [  
+    "Lee 50 páginas antes de dormir",  
+    "Elige tu compra más reciente para leer",  
+    "Lee un libro de un autor nuevo para ti",  
+    "Termina un libro que dejaste a medias",  
+    "Lee un capítulo mientras tomas tu bebida favorita"  
+  ];  
+  const prompts = [  
+    "Portada con flores o naturaleza 🌸",  
+    "Portada de color azul o celeste 💙",  
+    "Un libro con título de una sola palabra",  
+    "Portada con tonos pastel o rosas 🎀",  
+    "Portada con estrellas, luna o cielo nocturno ✨"  
+  ];  
+  const castigos = [  
+    "No puedes comprar libros nuevos durante 2 semanas",  
+    "Tu próxima lectura la elige un amigo o pareja",  
+    "Debes leer el libro más largo de tu estantería",  
+    "Escribe una mini reseña de 3 líneas de tu última lectura"  
+  ];  
+  
+  function save() {  
+    localStorage.setItem('clubLiterario', JSON.stringify(data));  
+    renderAll();  
+  }  
+  
+  function showTab(id, btn) {  
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));  
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));  
+    document.getElementById(id).classList.add('active');  
+    btn.classList.add('active');  
+  }  
+  
+  function goTab(id) {  
+    const btns = document.querySelectorAll('.nav button');  
+    const map = { inicio: 0, biblioteca: 1, sobres: 2, retos: 3, mitbr: 4 };  
+    showTab(id, btns[map[id]]);  
+  }  
+  
+  function addBooks() {  
+    const input = document.getElementById('bookInput');  
+    const lines = input.value.split('\n').map(l => l.trim()).filter(l => l);  
+    lines.forEach(title => {  
+      if (!data.library.includes(title)) data.library.push(title);  
+    });  
+    input.value = '';  
+    save();  
+  }  
+  
+  function removeBook(index) {  
+    data.library.splice(index, 1);  
+    save();  
+  }  
+  
+  function addToTbr(title) {  
+    const month = document.getElementById('monthSelect').value;  
+    if (!data.tbr[month]) data.tbr[month] = [];  
+    if (!data.tbr[month].some(b => b.title === title)) {  
+      data.tbr[month].push({ title, done: false });  
+      save();  
+    }  
+  }  
